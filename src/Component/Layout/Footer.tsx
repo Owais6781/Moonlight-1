@@ -10,11 +10,11 @@ import {
 } from "react-icons/fa";
 import { FaLocationDot } from "react-icons/fa6";
 import { Link } from "react-router-dom";
-import MoonlightLogo from "../../Media/HomeSlide/moonlight-overseas-logo.png";
+import MoonlightLogo from "../../Media/HomeSlide/moonlight-overseas-Footer-logo.png";
 
-const Footer:FC = () => {
+const Footer: FC = () => {
   const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7DB8F2] focus-visible:ring-offset-2 focus-visible:ring-offset-[#06294D] rounded";
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7DB8F2] focus-visible:ring-offset-2 focus-visible:ring-offset-[#06294D] rounded";
   const footerLinks = [
 
     { label: "Home", path: "/" },
@@ -24,27 +24,27 @@ const Footer:FC = () => {
   ];
 
   const ContactRow = ({
-  icon,
-  label,
-  children,
-}: {
-  icon: ReactNode;
-  label: string;
-  children: ReactNode;
-}) => (
-  <li className="group flex items-start gap-4">
-    <div
-      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[#7DB8F2]
+    icon,
+    label,
+    children,
+  }: {
+    icon: ReactNode;
+    label: string;
+    children: ReactNode;
+  }) => (
+    <li className="group flex items-start gap-4">
+      <div
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[#7DB8F2]
       transition-colors duration-300 group-hover:bg-[#015399] group-hover:text-white"
-    >
-      {icon}
-    </div>
-    <div>
-      <p className="font-medium text-white">{label}</p>
-      <div className="text-sm leading-relaxed text-white/80">{children}</div>
-    </div>
-  </li>
-);
+      >
+        {icon}
+      </div>
+      <div>
+        <p className="font-medium text-white">{label}</p>
+        <div className="text-sm leading-relaxed text-white/80">{children}</div>
+      </div>
+    </li>
+  );
 
 
   // return (
@@ -209,20 +209,23 @@ const Footer:FC = () => {
   //     </div>
   //   </footer>
   // );
- return (
+  return (
     <footer className="border-t-4 border-[#015399] bg-[#06294D] font-sans text-white/80">
       <div className="mx-auto max-w-7xl px-6 pb-8 pt-12">
         {/* Top Section */}
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-3">
+
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-[1.2fr_0.8fr_1.5fr]">
           {/* Column 1: Brand & About */}
           <div className="space-y-6">
-            <div className="inline-block rounded-xl bg-white p-3">
-              <img
-                src={MoonlightLogo}
-                alt="Moonlight Overseas - Your Trusted Travel Partner"
-                className="h-auto w-48 object-contain md:w-64"
-              />
-            </div>
+            <h2 className=" text-3xl font-extrabold tracking-tight text-white">
+              <div className="rounded-md  p-1">
+                <img
+                  src={MoonlightLogo}
+                  alt="Moonlight Overseas - Your Trusted Travel Partner"
+                  className="h-auto w-32 object-contain md:w-64"
+                />
+              </div>
+            </h2>
             <p className="pr-4 text-sm leading-relaxed text-white/80">
               We are an established company with an excellent track record for
               customer satisfaction. We never compromise on the quality of
@@ -254,49 +257,39 @@ const Footer:FC = () => {
             </ul>
           </nav>
 
+
+
+
           {/* Column 3: Contact Info */}
           <div>
             <h3 className="mb-6 font-heading text-2xl font-semibold text-white">
               Get in Touch
             </h3>
             <ul className="space-y-6">
-              {/* <ContactRow icon={<FaPhoneAlt size={14} aria-hidden="true" />} label="Phone">
-                <a href="tel:+918587860420" className={`hover:text-[#7DB8F2] ${focusRing}`}>
-                  +91 8587860420
-                </a>
-              </ContactRow>
-
-              <ContactRow icon={<FaEnvelope size={14} aria-hidden="true" />} label="Email">
-                <a
-                  href="mailto:info@moonlightoverseas.in"
-                  className={`break-all hover:text-[#7DB8F2] ${focusRing}`}
-                >
-                  info@moonlightoverseas.in
-                </a>
-              </ContactRow> */}
-
-
-              <div className="flex flex-col sm:flex-row sm:items-start gap-6">
-                <div className="flex-1 min-w-0">
+              {/* Phone and Email in same row */}
+              <li className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+                <div className="min-w-0">
                   <ContactRow icon={<FaPhoneAlt size={14} aria-hidden="true" />} label="Phone">
-                    <a href="tel:+918587860420" className={`hover:text-[#7DB8F2] ${focusRing}`}>
+                    <a
+                      href="tel:+918587860420"
+                      className={`whitespace-nowrap text-sm hover:text-[#7DB8F2] ${focusRing}`}
+                    >
                       +91 8587860420
                     </a>
                   </ContactRow>
                 </div>
 
-                <div className="flex-1 min-w-0">
+                <div className="min-w-0">
                   <ContactRow icon={<FaEnvelope size={14} aria-hidden="true" />} label="Email">
                     <a
-                      href="mailto:info@moonlightoverseas.in"
-                      className={`whitespace-nowrap hover:text-[#7DB8F2] ${focusRing}`}
+                      href=" mailto:info@moonlightoverseas.in"
+                      className={`whitespace-nowrap text-xs sm:text-sm hover:text-[#7DB8F2] ${focusRing}`}
                     >
                       info@moonlightoverseas.in
                     </a>
                   </ContactRow>
                 </div>
-              </div>
-
+              </li>
 
               <ContactRow icon={<FaBuilding aria-hidden="true" />} label="Registered Office">
                 H-45/B, Abul Fazal Enclave-1, Jamia Nagar, New Delhi - 110025
@@ -307,6 +300,7 @@ const Footer:FC = () => {
               </ContactRow>
             </ul>
           </div>
+
         </div>
 
         {/* Bottom Bar */}
@@ -327,7 +321,14 @@ const Footer:FC = () => {
           </div>
         </div>
       </div>
+
+
+
+
     </footer>
+
+
+
   );
 
 };
