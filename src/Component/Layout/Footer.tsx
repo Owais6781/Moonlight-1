@@ -217,7 +217,7 @@ const Footer: FC = () => {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-[1.2fr_0.8fr_1.5fr]">
           {/* Column 1: Brand & About */}
           <div className="space-y-6">
-            <h2 className=" text-3xl font-extrabold tracking-tight text-white">
+            {/* <h2 className=" text-3xl font-extrabold tracking-tight text-white">
               <div className="rounded-md  p-1">
                 <img
                   src={MoonlightLogo}
@@ -225,7 +225,17 @@ const Footer: FC = () => {
                   className="h-auto w-32 object-contain md:w-64"
                 />
               </div>
-            </h2>
+            </h2> */}
+
+            <h2 className="text-3xl font-extrabold tracking-tight text-white">
+  <div className="rounded-md p-1">
+    <img
+      src={MoonlightLogo}
+      alt="Moonlight Overseas - Your Trusted Travel Partner"
+      className="h-auto w-32 object-contain md:w-64 brightness-0 invert"
+    />
+  </div>
+</h2>
             <p className="pr-4 text-sm leading-relaxed text-white/80">
               We are an established company with an excellent track record for
               customer satisfaction. We never compromise on the quality of
